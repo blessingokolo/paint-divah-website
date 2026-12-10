@@ -37,6 +37,18 @@
   </div>
 </header>
 
+<script>
+(function(){
+  var h=document.getElementById('pdNav'); if(!h) return;
+  h.querySelector('.pd-nav-burger').addEventListener('click',function(){h.classList.toggle('open');});
+  window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>10);});
+  var page=location.pathname.split('/').pop()||'index.html';
+  h.querySelectorAll('.pd-nav-links a').forEach(function(a){
+    if(a.getAttribute('href')===page) a.classList.add('active');
+  });
+})();
+</script>
+
     <main>
 
 <section class="pd-hero">
@@ -51,70 +63,79 @@
 </section>
 
 
-    <div style="background: #FFFFFF; padding: 20px; border-radius: 16px;
-                box-shadow: 0 8px 24px rgba(49, 0, 79, 0.12);">
+    <section class="pd-chart">
+  <h2 class="pd-chart-title">Our Colour Chart</h2>
+  <p class="pd-chart-sub">Browse the full Divah Paint colour range, then tell us your favourite shade and we will mix it for you.</p>
+  <span class="pd-chart-brush"></span>
 
-        <img
-            src="images/divah-colour-catalogue.jpeg"
-            alt="Paint Divah Nigeria full colour catalogue showing available paint shades"
-            style="width: 100%; height: auto; display: block; border-radius: 8px;"
-        >
+  <div class="pd-chart-frame big">
+    <span class="pd-chart-label">Full Colour Range</span>
+    <img src="images/divah-colour-catalogue.jpeg" alt="Divah Paint colour chart">
+  </div>
 
+  <div class="pd-chart-actions">
+    <a class="a1" href="images/colour-chart.jpg" target="_blank" rel="noopener">View Full Size</a>
+    <a class="a2" href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%20saw%20a%20colour%20on%20your%20chart%20and%20I%27d%20like%20to%20order%20it" target="_blank" rel="noopener">Order a Colour on WhatsApp</a>
+  </div>
+</section>
+
+
+        <section class="pd-cat">
+  <div class="pd-cat-grid">
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#f7f5f0"><span class="pd-cat-hex">#F7F5F0</span></div>
+      <h3>Pure White</h3><p>Clean, bright and timeless.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Pure%20White" target="_blank" rel="noopener">Get This Colour</a>
     </div>
 
-
-    <div class="colour-grid">
-
-        <div class="colour-card">
-            <div style="background: #FFFFFF; height: 120px; border: 1px solid #ddd;"></div>
-            <h3>Pure White</h3>
-            <p>Clean, bright and timeless.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #F2D6B3; height: 120px;"></div>
-            <h3>Warm Cream</h3>
-            <p>Soft and welcoming.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #D9B38C; height: 120px;"></div>
-            <h3>Sand Beige</h3>
-            <p>Natural and elegant.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #8B159B; height: 120px;"></div>
-            <h3>Royal Purple</h3>
-            <p>Bold and expressive.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #A8C9A0; height: 120px;"></div>
-            <h3>Soft Green</h3>
-            <p>Fresh and peaceful.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #8DB8D8; height: 120px;"></div>
-            <h3>Sky Blue</h3>
-            <p>Calm and refreshing.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #D9A0A0; height: 120px;"></div>
-            <h3>Dusty Rose</h3>
-            <p>Warm and graceful.</p>
-        </div>
-
-        <div class="colour-card">
-            <div style="background: #444444; height: 120px;"></div>
-            <h3>Charcoal</h3>
-            <p>Modern and sophisticated.</p>
-        </div>
-
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#e9c7a4"><span class="pd-cat-hex">#E9C7A4</span></div>
+      <h3>Warm Cream</h3><p>Soft and welcoming.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Warm%20Cream" target="_blank" rel="noopener">Get This Colour</a>
     </div>
 
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#c9a272"><span class="pd-cat-hex">#C9A272</span></div>
+      <h3>Sand Beige</h3><p>Natural and elegant.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Sand%20Beige" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#5b14d8"><span class="pd-cat-hex">#5B14D8</span></div>
+      <h3>Royal Purple</h3><p>Bold and expressive.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Royal%20Purple" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#a9d6c0"><span class="pd-cat-hex">#A9D6C0</span></div>
+      <h3>Soft Green</h3><p>Fresh and peaceful.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Soft%20Green" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#74a9e0"><span class="pd-cat-hex">#74A9E0</span></div>
+      <h3>Sky Blue</h3><p>Calm and refreshing.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Sky%20Blue" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#b8479c"><span class="pd-cat-hex">#B8479C</span></div>
+      <h3>Dusty Rose</h3><p>Warm and graceful.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Dusty%20Rose" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+    <div class="pd-cat-card">
+      <div class="pd-cat-swatch" style="--c:#3b3633"><span class="pd-cat-hex">#3B3633</span></div>
+      <h3>Charcoal</h3><p>Modern and sophisticated.</p>
+      <a href="https://wa.me/2347039199976?text=Hello%20Paint%20Divah%2C%20I%27m%20interested%20in%20the%20colour%20Charcoal" target="_blank" rel="noopener">Get This Colour</a>
+    </div>
+
+  </div>
+  <div class="pd-cat-dots">
+    <i style="background:#6a3df0"></i><i style="background:#2f8bff"></i><i style="background:#25c28a"></i>
+    <i style="background:#ffd23c"></i><i style="background:#ff8a1f"></i><i style="background:#ff3d7f"></i>
+  </div>
 </section>
 
 
