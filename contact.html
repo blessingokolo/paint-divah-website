@@ -38,150 +38,254 @@
   </div>
 </header>
 
+<script>
+(function(){
+  var h=document.getElementById('pdNav'); if(!h) return;
+  h.querySelector('.pd-nav-burger').addEventListener('click',function(){h.classList.toggle('open');});
+  window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>10);});
+  var page=location.pathname.split('/').pop()||'index.html';
+  h.querySelectorAll('.pd-nav-links a').forEach(function(a){
+    if(a.getAttribute('href')===page) a.classList.add('active');
+  });
+})();
+</script>
+
     <main>
 
-      <section class="pd-contact">
-  <span class="pd-contact-ring"></span>
-  <span class="pd-contact-dot a"></span><span class="pd-contact-dot b"></span>
-  <span class="pd-contact-dot c"></span><span class="pd-contact-dot d"></span>
+      <section class="pd-cf">
+  <div class="pd-cf-grid">
 
-  <div class="pd-contact-inner">
-    <span class="pd-contact-tag">We Would Love To Hear From You</span>
-    <h1 class="pd-contact-title">Let's Bring Your <span>Walls to Life.</span></h1>
-    <span class="pd-contact-brush"></span>
-    <p class="pd-contact-sub">Whether you need <b>quality paint</b>, <b>professional painting</b>, <b>decoration</b> or <b>expert advice</b>, Paint Divah Nigeria is ready to help you bring your vision to life.</p>
-    <div class="pd-contact-chips">
-      <span>Quality Paint</span><span>Professional Painting</span><span>Decoration</span><span>Expert Advice</span>
+    <div class="pd-cf-left">
+      <h2 class="pd-cf-h">Get in Touch</h2>
+      <p class="pd-cf-p">Have a project in mind or need help choosing the right paint? Reach out to our team.</p>
+
+      <a class="pd-cf-card office" href="https://www.google.com/maps/search/?api=1&query=742+Ngige+Line+Odera+Building+Materials+Market+Awka+Anambra" target="_blank" rel="noopener">
+        <span class="pd-cf-ico">&#128205;</span>
+        <span><h3>Visit Our Office</h3><p>742 Ngige Line, Odera Building Materials Market, Awka, Anambra State, Nigeria.</p></span>
+      </a>
+      <a class="pd-cf-card call" href="tel:07039199976">
+        <span class="pd-cf-ico">&#128222;</span>
+        <span><h3>Call Us</h3><p>07039199976</p></span>
+      </a>
+      <a class="pd-cf-card wa" href="https://wa.me/2347039199976" target="_blank" rel="noopener">
+        <span class="pd-cf-ico">&#128172;</span>
+        <span><h3>WhatsApp</h3><p>Chat with our team</p></span>
+      </a>
+      <a class="pd-cf-card mail" href="mailto:paintdivah@gmail.com">
+        <span class="pd-cf-ico">&#9993;</span>
+        <span><h3>Email Us</h3><p>paintdivah@gmail.com</p></span>
+      </a>
     </div>
+
+    <form class="pd-cf-form" id="pdForm">
+      <h2>Send Us an Enquiry</h2>
+      <p class="intro">Tell us what you need. Our team will be happy to assist you.</p>
+
+      <div class="pd-cf-row">
+        <div class="pd-cf-field"><label for="pdName">Full Name</label>
+          <input id="pdName" type="text" placeholder="Enter your full name" required data-label="Name"></div>
+        <div class="pd-cf-field"><label for="pdPhone">Phone Number</label>
+          <input id="pdPhone" type="tel" placeholder="Enter your phone number" required data-label="Phone"></div>
+      </div>
+
+      <div class="pd-cf-field"><label for="pdEmail">Email Address (optional)</label>
+        <input id="pdEmail" type="email" placeholder="Enter your email" data-label="Email"></div>
+
+      <div class="pd-cf-field"><label for="pdService">What do you need?</label>
+        <select id="pdService" required data-label="Enquiry type">
+          <option value="">Select a service</option>
+          <option value="buy">Buy Paint</option>
+          <option value="bulk">Bulk / Industrial Paint Order</option>
+          <option value="paint">Painting Service / Contract</option>
+          <option value="deco">Decoration &amp; Textured Finishes</option>
+          <option value="advice">Colour Advice</option>
+        </select></div>
+
+      <!-- who is asking (bulk, painting, decoration) -->
+      <div class="pd-cf-group" data-for="bulk paint deco" hidden>
+        <p class="tt">About You</p>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>I am a</label>
+            <select data-label="Customer type">
+              <option value="">Select</option><option>Company</option><option>Industry / Factory</option>
+              <option>Contractor / Developer</option><option>Office / Organisation</option><option>Private / Personal</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Company / Organisation (optional)</label>
+            <input type="text" placeholder="Company name" data-label="Company"></div>
+        </div>
+      </div>
+
+      <!-- paint order details -->
+      <div class="pd-cf-group" data-for="buy bulk" hidden>
+        <p class="tt">Paint Details</p>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Product type</label>
+            <select data-label="Product">
+              <option value="">Select</option><option>Emulsion</option><option>Textured Finish (Texcote)</option>
+              <option>Matte</option><option>Silk</option><option>Screeding</option>
+              <option>Exterior Paint</option><option>Other / Not sure</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Colour (name or code)</label>
+            <input type="text" placeholder="e.g. Cream, or help me choose" data-label="Colour"></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Quantity</label>
+            <input type="number" min="1" placeholder="e.g. 20" data-label="Quantity"></div>
+          <div class="pd-cf-field"><label>Unit</label>
+            <select data-label="Unit">
+              <option value="">Select</option><option>Litres</option><option>Buckets</option><option>Drums</option>
+            </select></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Where will it be used?</label>
+            <select data-label="Use">
+              <option value="">Select</option><option>Interior walls</option><option>Exterior walls</option>
+              <option>Both</option><option>Ceiling</option><option>Wood / Metal</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Container size</label>
+            <select data-label="Pack size">
+              <option value="">Select</option><option>4 litres</option><option>10 litres</option>
+              <option>20 litres</option><option>Bulk / custom size</option>
+            </select></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Colour matching needed?</label>
+            <select data-label="Colour matching">
+              <option value="">Select</option><option>Yes, match my sample</option>
+              <option>No, standard colour</option><option>Help me choose</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Want a sample first?</label>
+            <select data-label="Sample">
+              <option value="">Select</option><option>Yes</option><option>No</option>
+            </select></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Pickup or delivery?</label>
+            <select data-label="Pickup/Delivery">
+              <option value="">Select</option><option>Pickup</option><option>Delivery</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Delivery location</label>
+            <input type="text" placeholder="Town / State" data-label="Delivery location"></div>
+        </div>
+      </div>
+      <div class="pd-cf-group" data-for="bulk" hidden>
+        <p class="tt">Supply</p>
+        <div class="pd-cf-field"><label>How often do you need supply?</label>
+          <select data-label="Supply">
+            <option value="">Select</option><option>One-time order</option><option>Regular / ongoing supply</option>
+          </select></div>
+      </div>
+
+      <!-- painting / decoration job details -->
+      <div class="pd-cf-group" data-for="paint deco" hidden>
+        <p class="tt">Project Details</p>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Property type</label>
+            <select data-label="Property">
+              <option value="">Select</option><option>Home</option><option>Office</option>
+              <option>Shop / Commercial</option><option>Factory / Industrial</option>
+              <option>Estate / Building</option><option>Other</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Interior or exterior?</label>
+            <select data-label="Area">
+              <option value="">Select</option><option>Interior</option><option>Exterior</option><option>Both</option>
+            </select></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Size of the job</label>
+            <input type="text" placeholder="Rooms or approx. square metres" data-label="Job size"></div>
+          <div class="pd-cf-field"><label>Project location</label>
+            <input type="text" placeholder="Town / State" data-label="Project location"></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>Surface condition</label>
+            <select data-label="Surface">
+              <option value="">Select</option><option>New building (first coat)</option>
+              <option>Repainting</option><option>Needs repairs / screeding</option>
+            </select></div>
+          <div class="pd-cf-field"><label>What should we supply?</label>
+            <select data-label="Supply scope">
+              <option value="">Select</option><option>Paint and labour</option>
+              <option>Labour only</option><option>Not sure yet</option>
+            </select></div>
+        </div>
+        <div class="pd-cf-row">
+          <div class="pd-cf-field"><label>When do you need it?</label>
+            <select data-label="Timeline">
+              <option value="">Select</option><option>As soon as possible</option>
+              <option>Within a month</option><option>Just planning</option>
+            </select></div>
+          <div class="pd-cf-field"><label>Site visit and quote?</label>
+            <select data-label="Site visit">
+              <option value="">Select</option><option>Yes, please visit</option><option>No, quote from details</option>
+            </select></div>
+        </div>
+      </div>
+
+      <div class="pd-cf-field"><label for="pdContact">Best way to reach you</label>
+        <select id="pdContact" data-label="Preferred contact">
+          <option value="">Select</option><option>WhatsApp</option><option>Phone call</option><option>Email</option>
+        </select></div>
+
+      <div class="pd-cf-field"><label for="pdMsg">Your Message</label>
+        <textarea id="pdMsg" placeholder="Tell us a little about your needs" data-label="Message"></textarea></div>
+
+      <button class="pd-cf-btn" type="submit">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+        Send Enquiry via WhatsApp
+      </button>
+      <p class="pd-cf-tip">Tip: after sending, share photos of your walls on WhatsApp for a faster quote.</p>
+    </form>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var f=document.getElementById('pdForm'); if(!f) return;
+  var sel=document.getElementById('pdService');
+  var groups=f.querySelectorAll('[data-for]');
+  function update(){
+    groups.forEach(function(g){
+      g.hidden = g.getAttribute('data-for').split(' ').indexOf(sel.value)===-1;
+    });
+  }
+  sel.addEventListener('change',update); update();
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var lines=['*New Enquiry - Paint Divah Nigeria*'];
+    f.querySelectorAll('[data-label]').forEach(function(el){
+      if(el.closest('[hidden]')) return;
+      var v = el.tagName==='SELECT' ? (el.value ? el.options[el.selectedIndex].text : '') : (el.value||'').trim();
+      if(v) lines.push(el.getAttribute('data-label')+': '+v);
+    });
+    window.open('https://wa.me/2347039199976?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  });
+})();
+</script>
+
+
+<section class="pd-map">
+  <div class="pd-map-head">
+    <h2 class="pd-map-title">Find Us in Awka</h2>
+    <p class="pd-map-sub">Visit our office at Odera Building Materials Market. We'd love to see you.</p>
+    <span class="pd-map-brush"></span>
   </div>
 
-  <svg class="pd-contact-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,70 L0,35 C240,0 480,70 720,35 C960,0 1200,70 1440,30 L1440,70 Z" fill="#ffffff"/>
-  </svg>
-</section>
-
-
-        <section class="contact-section">
-            <div class="container contact-container">
-
-                <div class="contact-details">
-                    <h2>Get in Touch</h2>
-
-                    <p>
-                        Have a project in mind or need help choosing
-                        the right paint? Reach out to our team.
-                    </p>
-
-                    <div class="contact-item">
-                        <h3>Visit Our Office</h3>
-                        <p>
-                            742 Ngige Line, Odera Building Materials Market,
-                            Awka, Anambra State, Nigeria.
-                        </p>
-                    </div>
-
-                    <div class="contact-item">
-                        <h3>Call Us</h3>
-                        <a href="tel:07039199976">
-                            07039199976
-                        </a>
-                    </div>
-
-                    <div class="contact-item">
-                        <h3>WhatsApp</h3>
-                        <a href="https://wa.me/2347039199976"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Chat with our team
-                        </a>
-                    </div>
-
-                    <div class="contact-item">
-                        <h3>Business Location</h3>
-                        <p>Awka, Anambra State, Nigeria.</p>
-                    </div>
-
-                </div>
-
-                <div class="contact-form-wrapper">
-                    <h2>Send Us an Enquiry</h2>
-                    <p>
-                        Tell us what you need. Our team will be happy
-                        to assist you.
-                    </p>
-
-                    <form id="contact-form">
-
-                        <label for="contact-name">Full Name</label>
-                        <input
-                            type="text"
-                            id="contact-name"
-                            name="name"
-                            placeholder="Enter your full name"
-                            required
-                        >
-
-                        <label for="contact-phone">Phone Number</label>
-                        <input
-                            type="tel"
-                            id="contact-phone"
-                            name="phone"
-                            placeholder="Enter your phone number"
-                            required
-                        >
-
-                        <label for="contact-service">What do you need?</label>
-                        <select id="contact-service" name="service" required>
-                            <option value="">Select a service</option>
-                            <option value="Paint purchase">Paint purchase</option>
-                            <option value="Professional painting">
-                                Professional painting
-                            </option>
-                            <option value="Decoration and wall finishing">
-                                Decoration and wall finishing
-                            </option>
-                            <option value="Renovation">Renovation</option>
-                            <option value="Other enquiry">Other enquiry</option>
-                        </select>
-
-                        <label for="contact-message">Your Message</label>
-                        <textarea
-                            id="contact-message"
-                            name="message"
-                            rows="5"
-                            placeholder="Tell us a little about your needs..."
-                            required
-                        ></textarea>
-
-                        <button type="submit" class="contact-submit">
-                            Send Enquiry via WhatsApp
-                        </button>
-
-                    </form>
-                </div>
-
-            </div>
-        </section>
-
-
-<section class="map-section">
-    <div class="container">
-        <h2>Find Us on the Map</h2>
-        <p>Visit Paint Divah Nigeria in Awka, Anambra State.</p>
-
-        <div class="map-container">
-            <iframe
-                src="https://www.google.com/maps?q=742+Ngige+Line,+Odera+Building+Materials+Market,+Awka,+Anambra+State,+Nigeria&output=embed"
-                width="100%"
-                height="400"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
+  <div class="pd-map-box">
+    <iframe
+      src="https://maps.google.com/maps?q=742+Ngige+Line+Odera+Building+Materials+Market+Awka+Anambra&z=16&output=embed"
+      loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+      title="Paint Divah Nigeria location"></iframe>
+    <div class="pd-map-pin">
+      <h3>Paint Divah Nigeria</h3>
+      <p>742 Ngige Line, Odera Building Materials Market, Awka, Anambra State.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=742+Ngige+Line+Odera+Building+Materials+Market+Awka+Anambra" target="_blank" rel="noopener">Get Directions &rarr;</a>
     </div>
+  </div>
 </section>
+
 </main>
 
    <footer class="pd-ft">
