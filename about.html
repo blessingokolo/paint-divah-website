@@ -44,6 +44,18 @@
   </div>
 </header>
 
+<script>
+(function(){
+  var h=document.getElementById('pdNav'); if(!h) return;
+  h.querySelector('.pd-nav-burger').addEventListener('click',function(){h.classList.toggle('open');});
+  window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>10);});
+  var page=location.pathname.split('/').pop()||'index.html';
+  h.querySelectorAll('.pd-nav-links a').forEach(function(a){
+    if(a.getAttribute('href')===page) a.classList.add('active');
+  });
+})();
+</script>
+
     <main>
 
         <!-- ABOUT HERO -->
